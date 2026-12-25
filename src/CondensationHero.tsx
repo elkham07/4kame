@@ -245,10 +245,9 @@ export default function CondensationHero() {
       const target = { p: 0 } // fresh per run: a StrictMode revert can't zero a shared object
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } })
       tl.to(target, { p: 1, duration: 1, onUpdate: () => apply(target.p) }, 0)
-        .to('.cd-head, .cd-sub, .cd-dock', { opacity: 0, y: -20, duration: 0.06, stagger: 0.015 }, 0.04)
+        .to('.cd-head, .cd-sub, .cd-dock, .cd-scrim', { opacity: 0, y: -20, duration: 0.06, stagger: 0.015 }, 0.04)
         .fromTo('.cd-note', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.06 }, 0.16)
         .to('.cd-note', { opacity: 0, y: -14, duration: 0.05 }, 0.44)
-        .to('.cd-frame', { scale: 2.6, opacity: 0, duration: 0.3, ease: 'power2.in' }, 0.55)
         .fromTo('.cd-final', { opacity: 0, y: 30, pointerEvents: 'none' }, { opacity: 1, y: 0, pointerEvents: 'auto', duration: 0.07 }, 0.9)
 
       stRef.current = ScrollTrigger.create({
@@ -302,11 +301,7 @@ export default function CondensationHero() {
             </div>
           )}
 
-          <div className="cd-frame" aria-hidden="true">
-            <i className="cd-bar cd-bar--v1" />
-            <i className="cd-bar cd-bar--v2" />
-            <i className="cd-bar cd-bar--h" />
-          </div>
+          <div className="cd-scrim" aria-hidden="true" />
 
           <div ref={bladeRef} className="cd-blade" aria-hidden="true">
             <i className="cd-blade__handle" />
