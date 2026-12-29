@@ -355,7 +355,7 @@ export default function CondensationHero() {
               <button type="button" className="cd-final__btn" onClick={fogAgain}>
                 Fog it up again <span aria-hidden="true">↑</span>
               </button>
-              <a href="mailto:hello@4kame.com" className="cd-final__btn">
+              <a href="4kame.agency@gmail.com" className="cd-final__btn">
                 Contact us
               </a>
             </div>
